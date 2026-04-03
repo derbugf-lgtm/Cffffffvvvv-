@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Бестиарий</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d97706"> <link rel="apple-touch-icon" href="33727.jpg">
+    
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #0f172a; /* Темный фон из твоего Tailwind */
+            color: white; 
+        }
+        /* Если часть визуала на чистом Canvas */
+        canvas { display: block; width: 100vw; height: 100vh; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+        // Регистрация Service Worker для оффлайн-работы
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('Service Worker успешно зарегистрирован. Scope:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.error('Ошибка регистрации Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+
